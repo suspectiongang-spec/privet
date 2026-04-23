@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Записаться на макияж и причёску | Atelier Beauty</title>
+  <meta name="description" content="Онлайн-запись к бьюти-стилисту: выбор услуги, даты и контактов. Atelier Beauty — макияж и причёски.">
+  <meta name="theme-color" content="#f2c9c5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Atelier Beauty">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%F0%9F%92%84%3C/text%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Atelier Beauty">
+  <meta property="og:title" content="✨ Магия вашего образа | Стилист по волосам и макияжу">
+  <meta property="og:description" content="Премиальный макияж и укладки: деликатные текстуры, стойкий результат и образ, который выглядит роскошно в жизни и на фото.">
+  <meta property="og:url" content="https://example.com/contact.html">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&amp;fit=crop&amp;w=1200&amp;q=80">
+  <meta property="og:image:alt" content="Премиальный макияж и укладка в студии Atelier Beauty">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="✨ Магия вашего образа | Стилист по волосам и макияжу">
+  <meta name="twitter:description" content="Премиальный макияж и укладки: деликатные текстуры, стойкий результат и образ, который выглядит роскошно в жизни и на фото.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="midnight.css">
+  <script src="midnight.js" defer></script>
+  <script src="contact-form.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">Atelier Beauty</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="portfolio.html">Портфолио</a></li>
+          <li><a class="active" href="contact.html#booking-form">Записаться</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-headline reveal">Записаться на образ</h1>
+    <section class="layout">
+      <form id="booking-form" class="panel booking-form reveal reveal-delay-1" action="#" method="post" novalidate data-submit-endpoint="/api/send-telegram">
+        <p class="booking-form__lead">Три шага — и ваша заявка у стилиста.</p>
+
+        <div class="step-progress" role="navigation" aria-label="Шаги формы">
+          <span class="step-progress__dot is-active" aria-current="step"></span>
+          <span class="step-progress__line"></span>
+          <span class="step-progress__dot" aria-hidden="true"></span>
+          <span class="step-progress__line"></span>
+          <span class="step-progress__dot" aria-hidden="true"></span>
+        </div>
+
+        <fieldset class="form-step" data-step="0" aria-labelledby="step1-title">
+          <legend id="step1-title" class="form-step__title">Шаг 1 — услуги</legend>
+          <p class="form-step__hint">Можно выбрать несколько вариантов.</p>
+          <ul class="checkbox-list">
+            <li class="checkbox-item">
+              <input type="checkbox" id="svc-day" name="services" value="Дневной макияж">
+              <label for="svc-day">Дневной макияж</label>
+            </li>
+            <li class="checkbox-item">
+              <input type="checkbox" id="svc-wedding" name="services" value="Свадебный образ">
+              <label for="svc-wedding">Свадебный образ</label>
+            </li>
+            <li class="checkbox-item">
+              <input type="checkbox" id="svc-hair" name="services" value="Укладка / причёска">
+              <label for="svc-hair">Укладка / причёска</label>
+            </li>
+            <li class="checkbox-item">
+              <input type="checkbox" id="svc-evening" name="services" value="Вечерний макияж">
+              <label for="svc-evening">Вечерний макияж</label>
+            </li>
+          </ul>
+          <div class="form-step__actions">
+            <button type="button" class="btn-step btn-step--primary" data-action="next">Далее</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-step is-hidden" data-step="1" aria-labelledby="step2-title">
+          <legend id="step2-title" class="form-step__title">Шаг 2 — дата и время</legend>
+          <p class="form-step__hint">Выберите удобный слот.</p>
+          <div class="datetime-row">
+            <div class="datetime-field">
+              <label for="booking-date">Дата</label>
+              <input type="date" id="booking-date" name="date" required class="input-datetime">
+            </div>
+            <div class="datetime-field">
+              <label for="booking-time">Время</label>
+              <input type="time" id="booking-time" name="time" required class="input-datetime">
+            </div>
+          </div>
+          <div class="form-step__actions">
+            <button type="button" class="btn-step" data-action="back">Назад</button>
+            <button type="button" class="btn-step btn-step--primary" data-action="next">Далее</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-step is-hidden" data-step="2" aria-labelledby="step3-title">
+          <legend id="step3-title" class="form-step__title">Шаг 3 — контакты</legend>
+          <p class="form-step__hint">Мы напишем вам для подтверждения.</p>
+          <label for="booking-name">Ваше имя</label>
+          <input id="booking-name" name="name" type="text" placeholder="Например, Анна" required autocomplete="name">
+
+          <label for="booking-phone">Телефон</label>
+          <input id="booking-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+
+          <label for="booking-comment">Комментарий <span class="label-optional">необязательно</span></label>
+          <textarea id="booking-comment" name="comment" placeholder="Пожелания по образу, адрес выезда и т.д." rows="4"></textarea>
+
+          <div class="form-step__actions">
+            <button type="button" class="btn-step" data-action="back">Назад</button>
+            <button type="submit" class="btn-submit">Отправить заявку</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <aside class="contacts panel reveal reveal-delay-2">
+        <h2>Контакты</h2>
+        <p>Телефон: <a class="phone-link" href="tel:79814010696">+7 (981) 401-06-96</a></p>
+        <p>E-mail: hello@atelierbeauty.ru</p>
+        <p>Город: Москва</p>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://vk.com" target="_blank" rel="noopener noreferrer">VK</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-meta reveal">
+      <span>© 2026 Atelier Beauty. Макияж и прически премиум-класса.</span>
+      <a class="phone-link" href="tel:79814010696">+7 (981) 401-06-96</a>
+      <a class="footer-admin-link" href="admin.html#admin-panel">Панель управления</a>
+    </div>
+  </footer>
+
+  <div id="booking-success" class="booking-success" hidden aria-hidden="true" role="dialog" aria-labelledby="success-title" aria-modal="true">
+    <div class="booking-success__inner">
+      <p class="booking-success__eyebrow">Готово</p>
+      <h2 id="success-title" class="booking-success__title">Ваш образ забронирован!</h2>
+      <p class="booking-success__text">Я свяжусь с вами в течение 30 минут.</p>
+      <button type="button" class="btn-submit booking-success__close" data-close-success>Закрыть</button>
+    </div>
+  </div>
+</body>
+</html>
